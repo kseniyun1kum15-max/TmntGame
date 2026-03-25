@@ -1,0 +1,35 @@
+.gallery{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.viewport {
+    width: 1200px;
+    overflow: hidden;
+}
+
+.track{
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.noTransition {
+    transition: none;
+}
+
+.slide {
+    min-width: 100%;
+    text-align: center;
+}
+
+.slide img {
+    width: 100%;
+    height: auto;
+}
+
+.caption{
+    font-size: 20px;
+    color: white;
+    font-style: italic;
+}

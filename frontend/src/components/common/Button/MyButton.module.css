@@ -1,0 +1,60 @@
+.buttonPrimary {
+    background: linear-gradient(135deg, #00ff88, #00cc66);
+    color: #0a0a0a;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-weight: bold;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.6);
+    transition: all 0.2s ease;
+}   
+
+.buttonPrimary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.9);
+}
+
+.buttonSecondary {
+    background: rgba(120, 80, 255, 0.2);
+    color: #ffffff;
+    border: 1px solid rgba(120, 80, 255, 0.5);
+    border-radius: 10px;
+    padding: 10px 20px;
+    backdrop-filter: blur(6px);
+    transition: all 0.2s ease;
+}
+
+.buttonSecondary:hover {
+    background: rgba(120, 80,255, 0.4);
+}
+
+.buttonGhost {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 8px 16px;
+    transition: all 0.2s ease;
+}
+
+.buttonGhost:hover {
+    border-color: #00ff88;
+    color: #00ff88;
+}
+
+.buttonAccent {
+    background: linear-gradient(135deg, #ff3c3c, #ff8800);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 26px;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(255, 100, 50, 0.6);
+    transition: all 0.2s ease;
+}
+
+.buttonAccent:hover {
+    transform: scale(1.05);
+}
