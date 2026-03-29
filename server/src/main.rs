@@ -2,12 +2,14 @@ mod models;
 mod handlers;
 mod config;
 mod db;
+mod middleware;
 
 use actix_web::{web, App, HttpServer};
 use actix_cors::Cors;
 
 use config::Config;
-use handlers::{login, register, protected};
+use handlers::{login, register, protected, get_profile, update_profile};
+use middleware::JwtMiddleware;
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
@@ -31,6 +33,12 @@ async fn main() -> std::io::Result<()> {
             .route("/login", web::post().to(login))
             .route("/register", web::post().to(register))
             .route("/protected", web::get().to(protected))
+            .service(
+                web::scope("/user")
+                    .wrap(JwtMiddleware)
+                    .route("/profile", web::get().to(get_profile))
+                    .route("/profile", web::put().to(update_profile))
+            )
     })
     .bind((config.server_host.as_str(), config.server_port))?
     .run()

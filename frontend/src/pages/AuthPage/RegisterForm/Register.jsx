@@ -10,6 +10,7 @@ const Register = () => {
     const navigate = useNavigate();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
 
@@ -49,13 +50,23 @@ const Register = () => {
                     onChange={(e) => setEmail(e.target.value)}
                 />
 
-                <input
-                    className={styles.input}
-                    type="password"
-                    placeholder="Пароль"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                />
+                <div className={styles.passwordContainer}>
+                    <input
+                        className={styles.input}
+                        type={showPassword ? 'text' : 'password'}
+                        placeholder="Пароль"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                    />
+                    <button
+                        type="button"
+                        className={styles.togglePassword}
+                        onClick={() => setShowPassword(!showPassword)}
+                        aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
+                    >
+                        {showPassword ? '👁️' : '👁️‍🗨️'}
+                    </button>
+                </div>
 
                 {error && <p className={styles.error}>{error}</p>}
 

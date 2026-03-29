@@ -13,3 +13,5 @@ chrono = "0.4"
 bcrypt = "0.15"
 dotenv = "0.15.0"
 sqlx = { version = "0.8.6", features = ["runtime-tokio-native-tls", "postgres"] }
+futures-util = "0.3.32"
+rand = "0.8"

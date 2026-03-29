@@ -5,7 +5,7 @@ use jsonwebtoken::{encode, Header, EncodingKey};
 use chrono::{Utc, Duration};
 use sqlx::PgPool;
 use std::env;
-
+use rand::Rng;
 use crate::models::User;
 
 #[derive(Deserialize)]
@@ -23,6 +23,7 @@ pub struct RegisterRequest {
 #[derive(Deserialize, Serialize)]
 pub struct Claims {
     pub sub: String,
+    pub user_id: i32,
     pub exp: usize,
 }
 
@@ -35,7 +36,7 @@ pub async fn login(
     pool: web::Data<PgPool>,
     data: web::Json<LoginRequest>,
 ) -> impl Responder {
-    let user = sqlx::query_as::<_, User>("SELECT * FROM users WHERE email = $1")
+    let user = sqlx::query_as::<_, User>("SELECT id, email, password, avatar_url, username, currency FROM users WHERE email = $1")
         .bind(&data.email)
         .fetch_one(pool.get_ref())
         .await;
@@ -58,6 +59,7 @@ pub async fn login(
 
     let claims = Claims {
         sub: user.email,
+        user_id: user.id,
         exp: expiration,
     };
 
@@ -81,9 +83,27 @@ pub async fn register(
 
     let hashed_password = hash(&data.password, DEFAULT_COST).unwrap();
 
-    let result = sqlx::query("INSERT INTO users (email, password) VALUES ($1, $2)")
+    let mut username = generate_random_username();
+    let mut attempts = 0;
+
+    while attempts < 10 {
+        let exists = sqlx::query("SELECT username FROM users WHERE username = $1")
+            .bind(&username)
+            .fetch_optional(pool.get_ref())
+            .await;
+        if exists.is_ok() && exists.unwrap().is_none() {
+            break;
+        }
+
+        username = generate_random_username();
+        attempts += 1;
+    }
+    
+    let result = sqlx::query("INSERT INTO users (email, password, username, currency) VALUES ($1, $2, $3, $4)")
         .bind(&data.email)
         .bind(&hashed_password)
+        .bind(&username)
+        .bind(0)
         .execute(pool.get_ref())
         .await;
 
@@ -91,4 +111,16 @@ pub async fn register(
         Ok(_) => HttpResponse::Ok().body("Пользователь успешно создан!"),
         Err(_) => HttpResponse::BadRequest().body("Email уже существует"),
     }
+}
+
+fn generate_random_username() -> String {
+    let adjectives = ["Swift", "Brave", "Mighty"];
+    let nouns = ["Tutles", "Warrior", "Hero"];
+
+    let mut rng = rand::thread_rng();
+    let adj = adjectives[rng.gen_range(0..adjectives.len())];
+    let noun = nouns[rng.gen_range(0..nouns.len())];
+    let number = rng.gen_range(100..9999);
+
+    format!("{}{}{}", adj, noun, number)
 }
